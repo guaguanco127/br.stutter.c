@@ -23,7 +23,7 @@ Versions 1.1 through 1.6 were updated with Max 9. Version 1.0 was created with M
 [What's New in 1.2](#whats-new-in-12)  
 [What's New in 1.1](#whats-new-in-11)  
 [About](#About)   
-[Ableton Max for Live Device](https://github.com/guaguanco127/br.stutter.c/tree/main/Ableton%20Max%20For%20Live) To use inside of Ableton Suite   
+[Ableton Max for Live Device](https://github.com/guaguanco127/br.stutter.c/tree/main/Ableton%20Max%20For%20Live) To use inside Ableton Live Suite   
 [Max/MSP Abstraction](https://github.com/guaguanco127/br.stutter.c/tree/main/MaxMSP%20Abstraction) To use as an abstraction within Max/MSP   
 
 
@@ -78,25 +78,25 @@ Versions 1.1 through 1.6 were updated with Max 9. Version 1.0 was created with M
 
 ## <a name="About"></a>About
 
-An abstraction/device that is built around the Max/MSP stutter~ object. This contains all features as br.stutter.b but with extras. This effect includes an auto re-triggering feature, auto-detection, adjustment of the phase (starting position) of the grains, and a refresher that restarts the grain when it reaches a certain position within the phase.
+An abstraction/device that is built around the Max/MSP stutter~ object. It has all the features of br.stutter.b, plus extras. This effect includes an auto re-triggering feature, auto-detection, adjustment of the phase (starting position) of the grains, and a refresher that restarts the grain when it reaches a certain position within the phase.
 
-For simpler version of this effect, try [br.stutter.a](https://github.com/guaguanco127/br.stutter.a) or [br.stutter.b](https://github.com/guaguanco127/br.stutter.b), or, for a version with a fade and filter sweep on every new grain, try [br.stutter.d](https://github.com/guaguanco127/br.stutter.d)
+For a simpler version of this effect, try [br.stutter.a](https://github.com/guaguanco127/br.stutter.a) or [br.stutter.b](https://github.com/guaguanco127/br.stutter.b), or, for a version with a fade and filter sweep on every new grain, try [br.stutter.d](https://github.com/guaguanco127/br.stutter.d)
   
 **On/Off:** When Stutter is turned on, the signal is interrupted and a history of the signal is repeated based on the grain size. 
 
 **Button:** While the stutter is on, pressing the button acts like a re-trigger, capturing another grain of the live signal that was fed into the stutter at the time, regardless of what the stutter was just playing. There is no feedback option. 
 
-**Speed:** The playback speed of the grains. 1.0 is the default and is normal speed. Negative speeds play the grains backwards. The range is a float from -32.0 and 32.0. 
+**Speed:** The playback speed of the grains. 1.0 is the default and is normal speed. Negative speeds play the grains backwards. The range is -32.0 to 32.0. 
 
-**Latent Mode:** When "Latent" is on, the stutter waits to record the next grain of sound before switching to the next stutter sound. The latency is equal to the next grain size. This is a valuable feature because it captures what comes next, as opposed to what already has come and gone. Turning the latent mode off captures the previous grain size prior to pressing the re-trigger button. The default is on. 
+**Latent Mode:** When "Latent" is on, the stutter waits to record the next grain of sound before switching to the next stutter sound. The latency is equal to the next grain size. This captures what comes next, rather than what has already come and gone. With Latent off, the re-trigger button captures the last grain's worth of sound before you pressed it. The default is on. 
 
 **Mix Mode:** There are two mix modes, "Thru" and "Aux", with "Thru" being the default. "Thru" lets the dry, unaffected signal pass through while the stutter is turned off; the dry signal mutes once the stutter is turned on. This is best when the stutter sits in an effects chain. "Aux" passes no dry signal while the stutter is off, so you only hear the grains once the effect is turned on. This is useful on an auxiliary (send/return) effect track. 
 
-**Auto Mode:** When turned on, it automatically starts to randomly re-trigger the effect. "Auto 1" is compared with "Auto 2" and a random size is chosen between these two parameters. The range is between 100 ms and 2000 ms.
+**Auto Mode:** When turned on, it automatically starts to randomly re-trigger the effect. "Auto 1" is compared with "Auto 2" and a random time is chosen between these two parameters. The range is between 100 ms and 2000 ms.
 
-**Auto 1:** The first potential auto mode timings. "Auto 1" is compared with "Auto 2" and a random size is chosen between these two parameters. The range is between 100 ms and 2000 ms. The default is set to 100 ms. 
+**Auto 1:** One end of the auto re-trigger time range. "Auto 1" is compared with "Auto 2" and a random time is chosen between these two parameters. The range is between 100 ms and 2000 ms. The default is set to 100 ms. 
 
-**Auto 2:** The second potential auto mode timings. "Auto 1" is compared with "Auto 2" and a random size is chosen between these two parameters. The range is between 100 ms and 2000 ms. The default is set to 1000 ms. 
+**Auto 2:** The other end of the auto re-trigger time range. "Auto 1" is compared with "Auto 2" and a random time is chosen between these two parameters. The range is between 100 ms and 2000 ms. The default is set to 1000 ms. 
 
 **Transient Detect:** When both "Stutter" and "Detect" are on, the effect and re-trigger will occur automatically based on the transient detection sensitivity settings. Each new attack re-triggers the stutter once; a held or sustained note does not keep re-triggering.   
 
@@ -104,32 +104,32 @@ For simpler version of this effect, try [br.stutter.a](https://github.com/guagua
 
 **Refresh Button:** Press this button and the stutter grain will restart from the beginning. 
 
-**Refresh Mode:** Potential modes for automatically restarting the grain from the beginning. When "Off" is selected the "Refresh Point" is reset to 1.0. When "Cascara" is selected, each grain will either play its full duration, or half of its duration. When "Prog" is selected, each grain will either play its full duration, or 66% of its duration. When "Random" is selected, each grain will refresh at a random point in  its duration. All settings except for "Off" reset the "Refresh Point" to 0.0. 
+**Refresh Mode:** Potential modes for automatically restarting the grain from the beginning. When "Off" is selected the "Refresh Point" is reset to 1.0. When "Cascara" is selected, each grain will either play its full duration, or half of its duration. When "Prog" is selected, each grain will either play its full duration, or 66% of its duration. When "Random" is selected, each grain will refresh at a random point in its duration. All settings except for "Off" reset the "Refresh Point" to 0.0. 
 
 **Refresh Point:** Where in each grain the refresher restarts it, between 0.0 and 1.0. At 1.0 (the default) the grain is never restarted early; at 0.5 it restarts halfway through. The Filter, Amp and Pan shapes stretch to fit the shortened grain.  
 
 **Phase:** Jumps the playing grain to a new position, between 0.0 (the start) and 1.0 (the end). The jump is crossfaded, so it doesn't click. Each refresh restarts the grain from the start.  
 
-**Size:** The size, in milliseconds, of the current grain that is playing. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. This is only a meter that tells you its size, you cannot adjust it. 
+**Size:** The size, in milliseconds, of the current grain that is playing. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. This is only a meter that shows the size; you cannot adjust it. 
 
-**Size 1:** The first potential size timings. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. The default is set to 5 ms.
+**Size 1:** One end of the grain size range. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. The default is set to 5 ms.
 
-**Size 2:** The second potential size timings. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. The default is set to 1000 ms.
+**Size 2:** The other end of the grain size range. "Size 1" is compared with "Size 2" and a random size is chosen between these two parameters. The range is between 5 ms and 1000 ms. The default is set to 1000 ms.
 
-**Filter Type:** Defines how the grains will be filtered based on the "Filter Shape." "Off" is the default, and the two different filter types are "Lowpass" and "Bandpass" 
+**Filter Type:** Defines how the grains will be filtered based on the "Filter Shape." "Off" is the default, and the two filter types are "Lowpass" and "Bandpass". 
 
-**Filter Shape:** The shape of the filter envelope for the duration of each grain. "Sine" is a basic sine ton going up then down. "Up" is a upward phasing sawtooth wave. "Tri" is a triange shape that is the opposite direction of the sine tone. "Down" is the opposite of the "Up" as it is a downward phasing sawtoth wave. "Square" alternates between "Freq 1" and "Freq 2" without phasing in between. "Rand Step" randomly selects a different filter frequency and "Rand Ramp" randomly envelopes to the next filter frequency. The range of the filter is between "Freq 1" and "Freq 2" 
+**Filter Shape:** The shape of the filter envelope for the duration of each grain. "Sine" is a sine shape going up then down. "Up" is a rising sawtooth. "Tri" is a triangle shape that moves the opposite way to "Sine" (down then up). "Down" is the opposite of "Up": a falling sawtooth. "Square" alternates between "Freq 1" and "Freq 2" without gliding in between. "Rand Step" jumps to a random filter frequency, and "Rand Ramp" glides to the next random frequency. The range of the filter is between "Freq 1" and "Freq 2". 
 
-**Freq 1:** The first of the two frequency ranges that dictate the range of the filter shape envelope. Can be set above or below "Freq 2" 
+**Freq 1:** One end of the filter sweep range. It can be set above or below "Freq 2". 
 
-**Freq 2:** The second of the two frequency ranges that dictate the range of the filter shape envelope. Can be set above or below "Freq 1" 
+**Freq 2:** The other end of the filter sweep range. It can be set above or below "Freq 1". 
 
-**Ressonance:** The ressonance of the filter. 0. is the default, and the range is between 0.0 and 0.85
+**Resonance:** The resonance of the filter, between 0.0 and 0.85. The default is 0.
 
 **Amp Mode:** Defines how amplitude envelopes will be applied to each grain. Sine moves up then down, up moves from silence up to full amplitude for the duration of the grain, tri moves down then up, down starts at full amplitude then down to silence, rand step is a random amplitude for the duration of each grain, and rand ramp is an envelope that ramps up and down randomly across the duration of the grain.
 
 
-**Pan Mode:** Defines how the grains will be panned in the stereo field. The different modes are sine tone, right (each grain moves from left to right), triangle, left (each grain moves from right to left), alt (each grain alternates between hard left then right), rand step (each grain starts from a random position) rand ramp (each grain pans in a random direction for its duration before moving differently each time), and rand start (each re-trigger plays from a different random panning position.
+**Pan Mode:** Defines how the grains will be panned in the stereo field. The modes are sine, right (each grain moves from left to right), triangle, left (each grain moves from right to left), alt (each grain alternates between hard left then right), rand step (each grain starts from a random position), rand ramp (each grain pans in a random direction for its duration before moving differently each time), and rand start (each re-trigger plays from a different random panning position).
 
 ## Version History  
 
