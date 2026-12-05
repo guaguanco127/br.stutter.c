@@ -135,13 +135,13 @@ For a simpler version of this effect, try [br.stutter.a](https://github.com/guag
 
 ## <a name="Install"></a>How To Install 
 
-1. Make sure you have Max 9 installed in your computer. And, make sure you are using a Max patch that is inside of a folder.  
+1. Make sure you have Max 9 installed on your computer, and that your Max patch is saved inside a folder.  
 
-2. Copy and paste br.stutter.c.abs.1.6.maxpat inside of the same folder as the Max patch you are using.    
+2. Copy br.stutter.c.abs.1.6.maxpat into the same folder as the Max patch you are using.    
 
 3. In the Max patch you are using, create an object called br.stutter.c.abs.1.6 
 
-4. Alternatively, you could also create this inside of a bpatcher object and use all of the preset UI objects featured inside the abstraction. To do this, create a bpatcher object. Then, go inside of its inspector, select "choose" next to "Patcher File" and select the br.stutter.c.abs.1.6.maxpat located within the same folder as your project. 
+4. Alternatively, you can create this inside a bpatcher object and use all of the preset UI objects featured inside the abstraction. To do this, create a bpatcher object. Then, open its Inspector, select "choose" next to "Patcher File" and select the br.stutter.c.abs.1.6.maxpat located within the same folder as your project. 
 
 ## <a name="Use"></a>How To Use
 
